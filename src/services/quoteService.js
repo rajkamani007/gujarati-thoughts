@@ -1,8 +1,15 @@
 import api from '../api/axios'
 
+const base = '/v1/quotes'
+
 export const quoteService = {
-  getAll: (params = {}) => api.get('/quotes', { params }),
-  getById: (id) => api.get(`/quotes/${id}`),
-  getBySlug: (slug) => api.get(`/quotes/slug/${slug}`),
-  getRelated: (id) => api.get(`/quotes/${id}/related`),
+  getAll: (params = {}) => api.get(base, { params }),
+  getBySlug: (slug) => api.get(`${base}/${slug}`),
+  getRelated: (item) =>
+    api.get(base, {
+      params: {
+        category: item?.category?.slug,
+        per_page: 4,
+      },
+    }),
 }

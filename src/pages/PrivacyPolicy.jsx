@@ -3,7 +3,7 @@ import SEOHead from '../components/common/SEOHead'
 function PrivacyPolicy() {
   return (
     <>
-      <SEOHead title="Privacy Policy" description="Privacy policy for Gujarati Content website." />
+      <SEOHead title="Privacy Policy" description="Privacy policy for The Gujju Kalam website." />
 
       <div className="page-header mb-4">
         <h1 className="page-title h2">Privacy Policy</h1>

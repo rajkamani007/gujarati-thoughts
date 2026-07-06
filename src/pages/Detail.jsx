@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import SEOHead from '../components/common/SEOHead'
 import GoogleAd from '../components/ads/GoogleAd'
 import LoadingSpinner from '../components/common/LoadingSpinner'
@@ -10,41 +11,51 @@ import WhatsAppShare from '../components/common/WhatsAppShare'
 import FacebookShare from '../components/common/FacebookShare'
 import { quoteService } from '../services/quoteService'
 import { videoStatusService } from '../services/videoStatusService'
-import { festivalService } from '../services/festivalService'
 import { wallpaperService } from '../services/wallpaperService'
-import { useFetch, extractList } from '../utils/useFetch'
-import { getImageUrl } from '../utils/format'
+import { useFetch } from '../utils/useFetch'
+import { filterRelatedItems } from '../utils/apiHelpers'
+import { getImageUrl, getQuoteText } from '../utils/format'
 import { getShareUrl } from '../utils/share'
 
 const SERVICE_MAP = {
   quote: quoteService,
   video: videoStatusService,
-  festival: festivalService,
   wallpaper: wallpaperService,
 }
 
 const TYPE_LABELS = {
   quote: 'Quote Image',
   video: 'Video Status',
-  festival: 'Festival Post',
   wallpaper: 'Wallpaper',
+}
+
+const RELATED_TYPE_MAP = {
+  quote: 'quote',
+  video: 'video',
+  wallpaper: 'wallpaper',
 }
 
 function Detail() {
   const { type, slug } = useParams()
   const service = SERVICE_MAP[type]
+  const [relatedItems, setRelatedItems] = useState([])
 
-  const { data, loading, error, refetch } = useFetch(
+  const { data: item, loading, error, refetch } = useFetch(
     () => (service ? service.getBySlug(slug) : Promise.reject(new Error('Invalid content type'))),
     [type, slug],
   )
 
-  const item = data?.data ?? data
+  useEffect(() => {
+    if (!item?.id || !service) return
 
-  const related = useFetch(
-    () => (item?.id && service ? service.getRelated(item.id) : Promise.resolve({ data: [] })),
-    [item?.id, type],
-  )
+    service
+      .getRelated(item)
+      .then((response) => {
+        const items = response?.data?.data ?? []
+        setRelatedItems(filterRelatedItems(items, item.id))
+      })
+      .catch(() => setRelatedItems([]))
+  }, [item, service])
 
   if (!service) return <ErrorState message="Invalid content type" />
   if (loading) return <LoadingSpinner />
@@ -55,13 +66,14 @@ function Detail() {
   const shareUrl = getShareUrl(sharePath)
   const imageUrl = getImageUrl(item)
   const downloadUrl = item.download_url || item.image || item.video_url
-  const shareText = item.text || item.title || TYPE_LABELS[type]
+  const quoteText = getQuoteText(item)
+  const shareText = quoteText || item.title || TYPE_LABELS[type]
 
   return (
     <article className="detail-page">
       <SEOHead
         title={item.title || TYPE_LABELS[type]}
-        description={item.description || item.text || shareText}
+        description={item.description || quoteText || item.seo?.description}
       />
 
       <div className="page-header mb-3">
@@ -85,9 +97,9 @@ function Detail() {
         </figure>
       )}
 
-      {item.text && (
+      {quoteText && (
         <blockquote className="blockquote fs-5 mb-4">
-          <p>{item.text}</p>
+          <p>{quoteText}</p>
           {item.author && <footer className="blockquote-footer">{item.author}</footer>}
         </blockquote>
       )}
@@ -111,8 +123,8 @@ function Detail() {
 
       <RelatedPosts
         title="Related Posts"
-        items={extractList(related.data)}
-        type={type}
+        items={relatedItems}
+        type={RELATED_TYPE_MAP[type]}
       />
     </article>
   )

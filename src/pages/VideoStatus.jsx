@@ -13,7 +13,7 @@ import { useFetch, extractList } from '../utils/useFetch'
 function VideoStatus() {
   const [category, setCategory] = useState('')
 
-  const categories = useFetch(() => categoryService.getAll({ type: 'video' }), [])
+  const categories = useFetch(() => categoryService.getAll({ type: 'video_status' }), [])
   const videos = useFetch(
     () => videoStatusService.getAll({ category: category || undefined }),
     [category],

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { NAV_LINKS, SITE_NAME, SITE_TAGLINE } from '../../utils/constants'
+import { NAV_LINKS, SITE_TAGLINE } from '../../utils/constants'
 import SearchBar from '../common/SearchBar'
 import GoogleAd from '../ads/GoogleAd'
+import Logo from '../common/Logo'
 
 function MobileMenu({ isOpen, onClose }) {
   return (
@@ -17,8 +18,8 @@ function MobileMenu({ isOpen, onClose }) {
         aria-label="Mobile menu"
         aria-hidden={!isOpen}
       >
-        <div className="mobile-menu-header">
-          <span className="fw-bold">{SITE_NAME}</span>
+        <div className="mobile-menu-header d-flex align-items-center justify-content-between">
+          <Logo size="sm" asLink={false} showText lightText />
           <button
             type="button"
             className="btn btn-link text-dark p-0"
@@ -63,9 +64,8 @@ function Header() {
 
       <nav className="navbar navbar-expand-lg navbar-dark bg-primary-custom py-2">
         <div className="container">
-          <Link to="/" className="navbar-brand fw-bold d-flex align-items-center gap-2">
-            <i className="bi bi-chat-quote-fill text-warning" aria-hidden="true" />
-            <span>{SITE_NAME}</span>
+          <Link to="/" className="navbar-brand p-0 m-0">
+            <Logo size="md" lightText showText />
           </Link>
 
           <button

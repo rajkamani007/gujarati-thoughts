@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import SEOHead from '../components/common/SEOHead'
 import GoogleAd from '../components/ads/GoogleAd'
 import LoadingSpinner from '../components/common/LoadingSpinner'
@@ -8,23 +9,31 @@ import CopyTextButton from '../components/common/CopyTextButton'
 import WhatsAppShare from '../components/common/WhatsAppShare'
 import FacebookShare from '../components/common/FacebookShare'
 import { blogService } from '../services/blogService'
-import { useFetch, extractList } from '../utils/useFetch'
-import { formatDate, getImageUrl } from '../utils/format'
+import { useFetch } from '../utils/useFetch'
+import { filterRelatedItems } from '../utils/apiHelpers'
+import { formatDate, getImageUrl, getExcerpt } from '../utils/format'
 import { getShareUrl } from '../utils/share'
 
 function BlogDetail() {
   const { slug } = useParams()
+  const [relatedItems, setRelatedItems] = useState([])
 
-  const { data, loading, error, refetch } = useFetch(
+  const { data: post, loading, error, refetch } = useFetch(
     () => blogService.getBySlug(slug),
     [slug],
   )
 
-  const post = data?.data ?? data
-  const related = useFetch(
-    () => (post?.id ? blogService.getRelated(post.id) : Promise.resolve({ data: [] })),
-    [post?.id],
-  )
+  useEffect(() => {
+    if (!post?.id) return
+
+    blogService
+      .getRelated(post)
+      .then((response) => {
+        const items = response?.data?.data ?? []
+        setRelatedItems(filterRelatedItems(items, post.id))
+      })
+      .catch(() => setRelatedItems([]))
+  }, [post])
 
   if (loading) return <LoadingSpinner />
   if (error) return <ErrorState message={error} onRetry={refetch} />
@@ -32,13 +41,14 @@ function BlogDetail() {
 
   const sharePath = `/blog/${slug}`
   const shareUrl = getShareUrl(sharePath)
+  const excerpt = getExcerpt(post)
 
   return (
     <article className="blog-detail">
       <SEOHead
         title={post.title}
-        description={post.excerpt || post.meta_description}
-        keywords={post.keywords}
+        description={excerpt || post.seo?.description}
+        keywords={post.tags?.join(', ')}
       />
 
       <header className="mb-4">
@@ -62,10 +72,14 @@ function BlogDetail() {
 
       <GoogleAd slot="incontent" className="mb-4" />
 
-      <div
-        className="blog-content"
-        dangerouslySetInnerHTML={{ __html: post.content || post.body || '' }}
-      />
+      <div className="blog-content">
+        {(post.description || post.content || post.body || '')
+          .split('\n\n')
+          .filter(Boolean)
+          .map((paragraph) => (
+            <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+          ))}
+      </div>
 
       <div className="d-flex flex-wrap gap-2 mt-4">
         <CopyTextButton text={`${post.title}\n${shareUrl}`} />
@@ -73,11 +87,7 @@ function BlogDetail() {
         <FacebookShare path={sharePath} />
       </div>
 
-      <RelatedPosts
-        title="Related Blog Posts"
-        items={extractList(related.data)}
-        type="blog"
-      />
+      <RelatedPosts title="Related Blog Posts" items={relatedItems} type="blog" />
     </article>
   )
 }

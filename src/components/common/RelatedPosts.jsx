@@ -1,13 +1,11 @@
 import ImageCard from '../cards/ImageCard'
 import VideoCard from '../cards/VideoCard'
-import FestivalCard from '../cards/FestivalCard'
 import BlogCard from '../cards/BlogCard'
 import WallpaperCard from '../cards/WallpaperCard'
 
 const CARD_MAP = {
   quote: ImageCard,
   video: VideoCard,
-  festival: FestivalCard,
   blog: BlogCard,
   wallpaper: WallpaperCard,
 }

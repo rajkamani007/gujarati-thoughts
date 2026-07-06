@@ -1,8 +1,15 @@
 import api from '../api/axios'
 
+const base = '/v1/video-statuses'
+
 export const videoStatusService = {
-  getAll: (params = {}) => api.get('/video-status', { params }),
-  getById: (id) => api.get(`/video-status/${id}`),
-  getBySlug: (slug) => api.get(`/video-status/slug/${slug}`),
-  getRelated: (id) => api.get(`/video-status/${id}/related`),
+  getAll: (params = {}) => api.get(base, { params }),
+  getBySlug: (slug) => api.get(`${base}/${slug}`),
+  getRelated: (item) =>
+    api.get(base, {
+      params: {
+        category: item?.category?.slug,
+        per_page: 4,
+      },
+    }),
 }

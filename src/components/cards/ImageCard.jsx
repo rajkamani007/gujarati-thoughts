@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { getImageUrl, truncateText } from '../../utils/format'
+import { getImageUrl, truncateText, getQuoteText } from '../../utils/format'
 
 function ImageCard({ item, linkPrefix = '/detail/quote' }) {
   const slug = item.slug || item.id
   const imageUrl = getImageUrl(item)
+  const quoteText = getQuoteText(item)
 
   return (
     <article className="card h-100 content-card shadow-sm">
@@ -18,8 +19,8 @@ function ImageCard({ item, linkPrefix = '/detail/quote' }) {
         </div>
         <div className="card-body">
           <h2 className="card-title h6 text-dark mb-1">{item.title || 'Quote Image'}</h2>
-          {item.text && (
-            <p className="card-text text-muted small mb-0">{truncateText(item.text, 80)}</p>
+          {quoteText && (
+            <p className="card-text text-muted small mb-0">{truncateText(quoteText, 80)}</p>
           )}
         </div>
       </Link>

@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { formatDate, getImageUrl, truncateText } from '../../utils/format'
+import { formatDate, getImageUrl, getExcerpt, truncateText } from '../../utils/format'
 
 function BlogCard({ item }) {
   const slug = item.slug || item.id
   const imageUrl = getImageUrl(item)
+  const excerpt = getExcerpt(item)
 
   return (
     <article className="card h-100 content-card shadow-sm">
@@ -18,8 +19,8 @@ function BlogCard({ item }) {
         </div>
         <div className="card-body d-flex flex-column">
           <h2 className="card-title h6 text-dark mb-1">{item.title}</h2>
-          {item.excerpt && (
-            <p className="card-text text-muted small flex-grow-1">{truncateText(item.excerpt, 100)}</p>
+          {excerpt && (
+            <p className="card-text text-muted small flex-grow-1">{truncateText(excerpt, 100)}</p>
           )}
           {item.created_at && (
             <time className="text-muted small" dateTime={item.created_at}>

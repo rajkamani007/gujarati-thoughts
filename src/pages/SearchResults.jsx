@@ -3,13 +3,13 @@ import SEOHead from '../components/common/SEOHead'
 import LoadingSpinner from '../components/common/LoadingSpinner'
 import EmptyState from '../components/common/EmptyState'
 import ErrorState from '../components/common/ErrorState'
-import api from '../api/axios'
-import { useFetch, extractList } from '../utils/useFetch'
+import { searchService } from '../services/searchService'
+import { useFetch } from '../utils/useFetch'
+import { getQuoteText, getExcerpt } from '../utils/format'
 
 const TYPE_LABELS = {
   quote: 'Quote',
   video: 'Video',
-  festival: 'Festival',
   blog: 'Blog',
   wallpaper: 'Wallpaper',
 }
@@ -17,7 +17,6 @@ const TYPE_LABELS = {
 const TYPE_PATHS = {
   quote: '/detail/quote',
   video: '/detail/video',
-  festival: '/detail/festival',
   blog: '/blog',
   wallpaper: '/detail/wallpaper',
 }
@@ -27,11 +26,11 @@ function SearchResults() {
   const query = searchParams.get('q') || ''
 
   const { data, loading, error, refetch } = useFetch(
-    () => (query ? api.get('/search', { params: { q: query } }) : Promise.resolve({ data: [] })),
+    () => (query ? searchService.search(query) : Promise.resolve([])),
     [query],
   )
 
-  const results = extractList(data)
+  const results = Array.isArray(data) ? data : []
 
   return (
     <>
@@ -56,6 +55,7 @@ function SearchResults() {
             const type = item.type || 'quote'
             const slug = item.slug || item.id
             const path = `${TYPE_PATHS[type] || '/detail/quote'}/${slug}`
+            const subtitle = getExcerpt(item) || getQuoteText(item)
 
             return (
               <Link
@@ -64,10 +64,10 @@ function SearchResults() {
                 className="list-group-item list-group-item-action"
               >
                 <div className="d-flex w-100 justify-content-between align-items-start">
-                  <h2 className="h6 mb-1">{item.title || item.text?.slice(0, 60)}</h2>
+                  <h2 className="h6 mb-1">{item.title || getQuoteText(item)?.slice(0, 60)}</h2>
                   <span className="badge bg-primary">{TYPE_LABELS[type] || type}</span>
                 </div>
-                {item.excerpt && <p className="mb-0 small text-muted">{item.excerpt}</p>}
+                {subtitle && <p className="mb-0 small text-muted">{subtitle}</p>}
               </Link>
             )
           })}

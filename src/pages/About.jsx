@@ -6,7 +6,7 @@ function About() {
     <>
       <SEOHead
         title="About Us"
-        description="Gujarati Content website — your trusted source for quotes, status and wallpapers."
+        description="The Gujju Kalam — your trusted source for Gujarati quotes, status and wallpapers."
       />
 
       <div className="page-header mb-4">
@@ -15,12 +15,12 @@ function About() {
 
       <div className="static-page content-card card border-0 shadow-sm p-4">
         <p className="lead">
-          Welcome! We are committed to providing the best Gujarati content online.
+          Welcome to The Gujju Kalam! We are committed to providing the best Gujarati content online.
         </p>
 
         <p>
           On our website you will find Gujarati quotes, quote images, video status,
-          festival posts, blog articles and HD wallpapers — all in one place.
+          blog articles and HD wallpapers — all in one place.
         </p>
 
         <GoogleAd slot="incontent" className="my-4" />
@@ -36,7 +36,6 @@ function About() {
           <li>Fresh and updated content daily</li>
           <li>Mobile-friendly and fast website</li>
           <li>Easy download and share options</li>
-          <li>Special collections for festivals and celebrations</li>
         </ul>
       </div>
     </>

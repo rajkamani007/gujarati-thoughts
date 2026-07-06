@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 function SEOHead({ title, description, keywords }) {
   useEffect(() => {
     const fullTitle = title
-      ? `${title} | Gujarati Content`
-      : 'Gujarati Content - Quotes, Status & Wallpapers'
+      ? `${title} | The Gujju Kalam`
+      : 'The Gujju Kalam - Gujarati Quotes, Status & Wallpapers'
     document.title = fullTitle
 
     const setMeta = (name, content) => {

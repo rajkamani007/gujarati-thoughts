@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="6" fill="#1a3a6b"/>
-  <text x="16" y="22" text-anchor="middle" fill="#f97316" font-size="16" font-family="sans-serif" font-weight="bold">G</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#1a3a6b"/>
+  <rect x="4" y="4" width="56" height="56" rx="12" stroke="#f97316" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M16 18c0-3.5 3-6.5 7-6.5h10c4 0 7 2.8 7 6.5v1.5c0 3.5-3 6.5-7 6.5H27l-5 4.5v-4.5h-3c-4 0-7-3-7-6.5V18z" fill="#f97316"/>
+  <path d="M21 17h12M21 21h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <text x="32" y="43" text-anchor="middle" fill="#fff" font-size="16" font-weight="800" font-family="system-ui, sans-serif">GK</text>
+  <path d="M43 46l7 7 3.5-10.5L43 46z" fill="#f97316"/>
+  <path d="M43 46l3.5 3.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
 </svg>

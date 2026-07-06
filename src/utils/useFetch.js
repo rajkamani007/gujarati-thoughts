@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { extractData, extractList } from './apiHelpers'
 
 export function useFetch(fetchFn, deps = []) {
   const [data, setData] = useState(null)
@@ -9,8 +10,8 @@ export function useFetch(fetchFn, deps = []) {
     setLoading(true)
     setError(null)
     try {
-      const response = await fetchFn()
-      setData(response.data?.data ?? response.data ?? response)
+      const result = await fetchFn()
+      setData(Array.isArray(result) ? result : extractData(result))
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Something went wrong')
     } finally {
@@ -25,10 +26,4 @@ export function useFetch(fetchFn, deps = []) {
   return { data, loading, error, refetch }
 }
 
-export function extractList(data) {
-  if (Array.isArray(data)) return data
-  if (data?.results) return data.results
-  if (data?.items) return data.items
-  if (data?.data) return Array.isArray(data.data) ? data.data : []
-  return []
-}
+export { extractList }

@@ -23,7 +23,7 @@ function Blog() {
     <>
       <SEOHead
         title="Blog"
-        description="Gujarati blog posts on quotes, festivals and lifestyle."
+        description="Gujarati blog posts on quotes and lifestyle."
       />
 
       <div className="page-header mb-4">

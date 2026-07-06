@@ -3,7 +3,7 @@ import SEOHead from '../components/common/SEOHead'
 function Terms() {
   return (
     <>
-      <SEOHead title="Terms & Conditions" description="Terms and conditions for Gujarati Content website." />
+      <SEOHead title="Terms & Conditions" description="Terms and conditions for The Gujju Kalam website." />
 
       <div className="page-header mb-4">
         <h1 className="page-title h2">Terms & Conditions</h1>

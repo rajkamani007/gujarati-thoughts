@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SITE_NAME } from '../../utils/constants'
 import GoogleAd from '../ads/GoogleAd'
+import Logo from '../common/Logo'
 
 function Footer() {
   const currentYear = new Date().getFullYear()
@@ -15,9 +16,9 @@ function Footer() {
         <div className="container">
           <div className="row g-4">
             <div className="col-md-4">
-              <h2 className="h5 text-warning mb-3">{SITE_NAME}</h2>
+              <Logo size="sm" asLink={false} lightText className="mb-3" />
               <p className="text-white-50 small mb-0">
-                Gujarati quotes, quote images, video status, festival posts, blog and wallpapers —
+                Gujarati quotes, quote images, video status, blog and wallpapers —
                 the best content in one place.
               </p>
             </div>
@@ -26,7 +27,6 @@ function Footer() {
               <ul className="list-unstyled footer-links">
                 <li><Link to="/quote-images">Quote Images</Link></li>
                 <li><Link to="/video-status">Video Status</Link></li>
-                <li><Link to="/festival-posts">Festival Posts</Link></li>
                 <li><Link to="/blog">Blog</Link></li>
                 <li><Link to="/wallpapers">Wallpapers</Link></li>
               </ul>
