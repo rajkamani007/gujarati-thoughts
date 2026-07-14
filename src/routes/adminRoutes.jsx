@@ -5,6 +5,7 @@ import AdminLogin from '../pages/admin/Login'
 import AdminDashboard from '../pages/admin/Dashboard'
 import AdminCategories from '../pages/admin/Categories'
 import AdminQuotes from '../pages/admin/Quotes'
+import QuoteEditor from '../pages/admin/QuoteEditor'
 import AdminVideoStatus from '../pages/admin/VideoStatus'
 import AdminBlogs from '../pages/admin/Blogs'
 import AdminWallpapers from '../pages/admin/Wallpapers'
@@ -29,6 +30,8 @@ export const adminRoutes = [
       { path: 'dashboard', element: <AdminDashboard /> },
       { path: 'categories', element: <AdminCategories /> },
       { path: 'quotes', element: <AdminQuotes /> },
+      { path: 'quotes/create', element: <QuoteEditor /> },
+      { path: 'quotes/:id/edit', element: <QuoteEditor /> },
       { path: 'video-status', element: <AdminVideoStatus /> },
       { path: 'blogs', element: <AdminBlogs /> },
       { path: 'wallpapers', element: <AdminWallpapers /> },
